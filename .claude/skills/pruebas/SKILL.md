@@ -5,7 +5,7 @@ description: Verifica cambios y gestiona vulnerabilidades; úsala al probar cód
 
 # Pruebas
 
-Versiones y criterios de bloqueo: ver CLAUDE.md. El equipo venía de JUnit 5; usa JUnit 6, el que gestiona Spring Boot.
+Versiones y criterios de bloqueo: ver CLAUDE.md. Usa el JUnit que gestiona Spring Boot.
 
 ## Niveles
 
@@ -13,8 +13,12 @@ Versiones y criterios de bloqueo: ver CLAUDE.md. El equipo venía de JUnit 5; us
 - Integración: Testcontainers con PostgreSQL 16 y migraciones Flyway; clases *IT.
 - Declara maven-failsafe-plugin en el pom.xml; sin él las clases *IT no se ejecutan.
 - Límites: Spring Modulith.
+- Trazabilidad: cada prueba de aceptación cita su requisito (RF-nn-nn) en @DisplayName o @Tag.
+- Datos de prueba inventados o anonimizados, nunca archivos reales.
+- Exportación según permiso, alcance y filtros, sin fórmulas ejecutables. Paginación en el servidor. Aviso y expiración de sesión.
+- Permisos: cubre cada fila de .claude/skills/requisitos/matriz-permisos.md, permitido y denegado.
 - Pantallas: con MockMvc, verifica vista, validaciones, permisos por rol y CSRF. Revisa a mano teclado y contraste.
-- Seguridad: permisos, inicio de sesión con usuario y contraseña (LDAP en la versión posterior), enrolamiento, códigos vencidos o reutilizados e intentos agotados.
+- Seguridad: permisos, inicio de sesión con usuario y contraseña (o LDAP, si el proyecto lo usa), enrolamiento, códigos vencidos o reutilizados e intentos agotados.
 - reCAPTCHA: simulando a Google, prueba respuesta válida (ingresa), inválida o ausente (rechaza) y servicio caído (ingresa con clave correcta y genera alerta).
 - Intentos de clave: bloqueo al tercer fallo, reinicio del contador, desbloqueo y puntaje bajo de reCAPTCHA.
 - En pruebas con contexto de Spring usa @MockitoBean.
